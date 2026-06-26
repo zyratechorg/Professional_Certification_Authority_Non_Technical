@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Certification Authority | Home 2</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        /* Specific Styles for home-2.html */
+        .hero-2 {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-2-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-2-content {
+            flex: 1;
+            min-width: 300px;
+            z-index: 2;
+        }
+
+        .hero-2-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-2-image img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .blob {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: var(--primary-blue);
+            filter: blur(80px);
+            opacity: 0.1;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* Split Layout */
+        .split-layout {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .split-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .split-image {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .split-image img {
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .benefit-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Interactive Cards */
+        .interactive-card {
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .interactive-card:hover {
+            transform: translateY(-10px);
+            background: var(--primary-blue);
+            color: #fff;
+        }
+
+        .interactive-card:hover h4,
+        .interactive-card:hover p {
+            color: #fff;
+        }
+
+        .interactive-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary-blue);
+            transition: var(--transition-normal);
+        }
+
+        .interactive-card:hover .interactive-icon {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        /* Modern Timeline Staggered */
+        .modern-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .modern-timeline-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 2rem;
+            background: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            width: 75%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            text-align: left;
+        }
+        .modern-timeline-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-blue);
+        }
+        .modern-timeline-item:nth-child(odd) {
+            margin-right: auto;
+        }
+        .modern-timeline-item:nth-child(even) {
+            margin-left: auto;
+        }
+        .modern-timeline-year {
+            font-size: 1.5rem;
+            font-weight: 580;
+            color: var(--primary-blue);
+            min-width: 100px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .modern-timeline-item { width: 100%; margin-left: 0; margin-right: 0; }
+        }
+
+        /* Accordion FAQ */
+        .accordion {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--card-bg);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 550;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            background: var(--surface-color);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .accordion-item.active .accordion-content {
+            padding: 0 1.5rem 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                PCA
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html" class="active">Home 2</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Service</a>
+                <a href="exam-renewal.html">Exam & Renewal Guide</a>
+                <a href="certification-programs.html">Certification Programs</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 4l4 4-4 4" />
+                        <path d="M3 8h18" />
+                        <path d="M7 20l-4-4 4-4" />
+                        <path d="M21 16H3" />
+                    </svg>
+                </button>
+                <a href="login.html" class="btn btn-primary"
+                    style="padding: 0.5rem 1.25rem; color: #fff; border-radius: 8px; margin-left: 0.5rem;">Login</a>
+                <button id="hamburger-btn" class="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Section 1: Premium Hero -->
+    <section class="hero-2 reveal">
+        <div class="blob"></div>
+        <div class="container hero-2-container">
+            <div class="hero-2-content">
+                <span
+                    style="color: var(--primary-blue); font-weight: 580; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 1rem;">Accredited
+                    Excellence</span>
+                <h1 style="font-size: 3.5rem; line-height: 1.1;">Accelerate Your Career with Industry Credentials.</h1>
+                <p style="font-size: 1.125rem; margin-bottom: 2.5rem; color: var(--text-light);">Unlock doors to new
+                    opportunities, higher salaries, and leadership roles by earning a professional certification
+                    recognized by Fortune 500 companies globally.</p>
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <a href="services.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Start
+                        Certification</a>
+                    <a href="about.html" class="btn btn-outline"
+                        style="padding: 1rem 2rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
+                        View Requirements
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-2-image">
+                <img src="assets/images/home2-hero.png" alt="Corporate Professionals"
+                    style="max-width: 100%; height: auto;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Popular Programs (Cards) -->
+    <section class="section-padding reveal" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Popular Certification Programs</h2>
+                <p>Equip yourself with the expertise needed to excel in today's competitive business landscape.</p>
+            </div>
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Business%20Administration.png" alt="Business Admin" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <span style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Level 1 -
+                            3</span>
+                        <h4 style="margin-top: 0.5rem;">Business Administration</h4>
+                        <p>Core competencies in business operations, strategy, and organizational behavior.</p>
+                        <div class="card-footer">
+                            <a href="services.html" class="btn btn-primary" style="width: 100%;">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Quality%20Management.png" alt="Quality Management" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <span style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Advanced</span>
+                        <h4 style="margin-top: 0.5rem;">Quality Management</h4>
+                        <p>Principles of continuous improvement, Six Sigma methodologies, and quality assurance.</p>
+                        <div class="card-footer">
+                            <a href="services.html" class="btn btn-primary" style="width: 100%;">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Corporate%20Compliance.png" alt="Compliance" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <span
+                            style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Professional</span>
+                        <h4 style="margin-top: 0.5rem;">Corporate Compliance</h4>
+                        <p>Navigate complex regulatory environments and establish ethical corporate governance.</p>
+                        <div class="card-footer">
+                            <a href="services.html" class="btn btn-primary" style="width: 100%;">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Office%20Administration.png" alt="Office Admin" class="card-img">
+                    </div>
+                    <div class="card-content">
+                        <span
+                            style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Foundation</span>
+                        <h4 style="margin-top: 0.5rem;">Office Administration</h4>
+                        <p>Essential skills for managing office environments, communication, and executive support.</p>
+                        <div class="card-footer">
+                            <a href="services.html" class="btn btn-primary" style="width: 100%;">Enroll Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Certification Benefits (Split Layout) -->
+    <section class="section-padding reveal">
+        <div class="container split-layout">
+            <div class="split-image">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                    alt="Business Meeting">
+            </div>
+            <div class="split-content">
+                <h2>Why Employers Value Our Certifications</h2>
+                <p style="margin-bottom: 2rem;">Our rigorous curriculum and stringent testing standards ensure that
+                    credential holders possess genuine, applicable knowledge that drives business success.</p>
+                <ul class="benefit-list">
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Standardized Skill Assessment
+                    </li>
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Commitment to Professional Development
+                    </li>
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Immediate Workplace Application
+                    </li>
+                    <li>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                            stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        Enhanced Team Performance
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Exam Prep Resources (Interactive Cards) -->
+    <section class="section-padding reveal" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Exam Preparation Resources</h2>
+                <p>We provide comprehensive tools to ensure your success on exam day.</p>
+            </div>
+            <div class="grid-4">
+                <div class="interactive-card" style="padding: 0;">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Study%20Guides.png" alt="Study Guides" class="card-img">
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4>Study Guides</h4>
+                        <p style="margin-bottom: 0;">Detailed manuals covering all exam objectives and core concepts.
+                        </p>
+                    </div>
+                </div>
+                <div class="interactive-card" style="padding: 0;">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Video%20Modules.png" alt="Video Modules" class="card-img">
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4>Video Modules</h4>
+                        <p style="margin-bottom: 0;">High-quality on-demand lectures from industry experts.</p>
+                    </div>
+                </div>
+                <div class="interactive-card" style="padding: 0;">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Practice%20Exams.png" alt="Practice Exams" class="card-img">
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4>Practice Exams</h4>
+                        <p style="margin-bottom: 0;">Full-length simulated tests to assess your readiness.</p>
+                    </div>
+                </div>
+                <div class="interactive-card" style="padding: 0;">
+                    <div class="card-img-wrapper" style="padding-top: 65%;">
+                        <img src="assets/images/Study%20Groups.png" alt="Study Groups" class="card-img">
+                    </div>
+                    <div style="padding: 2rem;">
+                        <h4>Study Groups</h4>
+                        <p style="margin-bottom: 0;">Connect with peers in our exclusive candidate forums.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Professional Career Growth (Modern Timeline) -->
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Your Path to Excellence</h2>
+                <p>The structured progression for continuous professional development.</p>
+            </div>
+            <div class="modern-timeline">
+                <div class="modern-timeline-item">
+                    <div class="modern-timeline-year">Step 1</div>
+                    <div>
+                        <h4>Foundation Assessment</h4>
+                        <p style="margin-bottom: 0;">Evaluate your current skill level and identify the appropriate certification entry point based on your experience.</p>
+                    </div>
+                </div>
+                <div class="modern-timeline-item">
+                    <div class="modern-timeline-year">Step 2</div>
+                    <div>
+                        <h4>Skill Acquisition</h4>
+                        <p style="margin-bottom: 0;">Engage in our rigorous curriculum, completing coursework and practical assignments designed by industry leaders.</p>
+                    </div>
+                </div>
+                <div class="modern-timeline-item">
+                    <div class="modern-timeline-year">Step 3</div>
+                    <div>
+                        <h4>Certification Exam</h4>
+                        <p style="margin-bottom: 0;">Demonstrate your mastery by passing the proctored examination and earning your credential.</p>
+                    </div>
+                </div>
+                <div class="modern-timeline-item">
+                    <div class="modern-timeline-year">Step 4</div>
+                    <div>
+                        <h4>Continuing Education</h4>
+                        <p style="margin-bottom: 0;">Maintain your certification through ongoing learning and professional development credits.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: FAQ Accordion -->
+    <section class="section-padding reveal" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our certification programs.</p>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        What are the eligibility requirements?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding-top: 1rem; color: var(--text-light);">
+                            Eligibility varies by program level. Foundation levels typically require a high school
+                            diploma, while Professional and Advanced levels require a bachelor's degree and 3-5 years of
+                            relevant work experience.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        How are the exams formatted?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding-top: 1rem; color: var(--text-light);">
+                            Exams generally consist of 120-150 multiple-choice questions, scenario-based analyses, and
+                            take between 2.5 to 3.5 hours to complete. They can be taken online via a proctored
+                            environment or at authorized testing centers.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        How often do I need to renew my certification?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding-top: 1rem; color: var(--text-light);">
+                            Certifications must be renewed every three years. Renewal requires demonstrating 60 hours of
+                            continuing professional education (CPE) and paying a nominal renewal fee.
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        Are these certifications recognized globally?
+                        <svg class="accordion-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="accordion-content">
+                        <div style="padding-top: 1rem; color: var(--text-light);">
+                            Yes, our credentials are ISO-accredited and recognized by multinational corporations and
+                            global employers across 120+ countries.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        PCA
+                    </a>
+                    <p>Empowering professionals globally through rigorous, industry-recognized certification programs.
+                    </p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg></a>
+                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
+                                </path>
+                            </svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg></a>
+                        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="services.html">Project Management</a></li>
+                        <li><a href="services.html">Corporate Finance</a></li>
+                        <li><a href="services.html">Human Resources</a></li>
+                        <li><a href="services.html">Executive Leadership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates on new programs and certification requirements.</p>
+                    <form style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <input type="email" placeholder="Your Email" required
+                            style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100%; background: var(--bg-color); color: var(--text-dark);">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Professional Certification Authority. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><svg width="24" height="24"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg></button>
+</body>
+
+</html>

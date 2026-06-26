@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Certification Authority | About Us</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            padding: 150px 0 80px;
+            text-align: center;
+            color: #fff;
+        }
+        .page-header h1 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        
+        .mission-vision-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .mission-vision-grid { grid-template-columns: 1fr 1fr; }
+        }
+        .mv-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+        }
+        .mv-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .standards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        .standard-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+        .standard-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 580;
+            flex-shrink: 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .values-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        .value-box {
+            text-align: center;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition-normal);
+        }
+        .value-box:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-5px);
+        }
+        
+        .global-map {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+        .global-map img {
+            width: 100%;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                PCA
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="index.html">Home</a>
+                <a href="home-2.html">Home 2</a>
+                <a href="about.html" class="active">About</a>
+                <a href="services.html">Service</a>
+                <a href="exam-renewal.html">Exam & Renewal Guide</a>
+                <a href="certification-programs.html">Certification Programs</a>
+                <a href="pricing.html">Pricing</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+                <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l4 4-4 4"/><path d="M3 8h18"/><path d="M7 20l-4-4 4-4"/><path d="M21 16H3"/></svg>
+                </button>
+                <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem; color: #fff; border-radius: 8px; margin-left: 0.5rem;">Login</a>
+                <button id="hamburger-btn" class="hamburger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header reveal">
+        <div class="container">
+            <h1>About Us</h1>
+            <p>Setting the global standard for professional excellence since 1998.</p>
+        </div>
+    </header>
+
+    <!-- Section 1: Company Introduction -->
+    <section class="section-padding reveal">
+        <div class="container d-flex flex-column align-items-center text-center">
+            <h2 style="margin-bottom: 1.5rem; font-size: 2.5rem; color: var(--text-dark);">Who We Are</h2>
+            <p style="max-width: 800px; font-size: 1.1rem; margin-bottom: 2rem;">The Professional Certification Authority (PCA) is an independent, non-governmental credentialing body dedicated to advancing the competency of business professionals worldwide. We develop rigorous standards and comprehensive examinations to ensure that our credential holders possess the practical knowledge required to drive organizational success.</p>
+            <img src="https://images.unsplash.com/photo-1552581234-26160f608093?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Company Team" style="border-radius: 16px; box-shadow: var(--shadow-lg);">
+        </div>
+    </section>
+
+    <!-- Section 2: Mission & Vision -->
+    <section class="section-padding reveal" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="mission-vision-grid">
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    </div>
+                    <h2>Our Mission</h2>
+                    <p>To establish and maintain the highest standards of professional competency by delivering relevant, rigorous, and accessible certification programs that empower individuals and elevate organizations.</p>
+                </div>
+                <div class="mv-card">
+                    <div class="mv-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                    </div>
+                    <h2>Our Vision</h2>
+                    <p>To be the globally recognized benchmark for professional excellence, shaping a future where validated skills drive sustainable economic growth and ethical business practices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Certification Standards -->
+    <section class="section-padding reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Certification Standards</h2>
+                <p>We adhere to strict developmental methodologies to ensure the validity and reliability of every exam.</p>
+            </div>
+            <div class="standards-list" style="max-width: 800px; margin: 0 auto;">
+                <div class="standard-item">
+                    <div class="standard-number">1</div>
+                    <div>
+                        <h4>Job Task Analysis</h4>
+                        <p>We continuously survey thousands of global employers to identify the exact skills required for success in specific roles, ensuring our curriculum matches real-world demands.</p>
+                    </div>
+                </div>
+                <div class="standard-item">
+                    <div class="standard-number">2</div>
+                    <div>
+                        <h4>Rigorous Exam Development</h4>
+                        <p>Exams are drafted, reviewed, and refined by panels of Subject Matter Experts (SMEs) and psychometricians to eliminate bias and ensure fair evaluation.</p>
+                    </div>
+                </div>
+                <div class="standard-item">
+                    <div class="standard-number">3</div>
+                    <div>
+                        <h4>ISO Accreditation</h4>
+                        <p>Our credentialing processes are fully accredited under ISO/IEC 17024 standards, reflecting our commitment to quality, integrity, and international best practices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Leadership Values -->
+    <section class="section-padding reveal" style="background: var(--surface-color);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Core Leadership Values</h2>
+                <p>The principles that guide our organizational decisions and program development.</p>
+            </div>
+            <div class="values-grid">
+                <div class="value-box">
+                    <h4 style="color: var(--primary-blue);">Integrity</h4>
+                    <p>We uphold the highest ethical standards in our examination processes, ensuring that every credential earned is a true reflection of the candidate's capabilities.</p>
+                </div>
+                <div class="value-box">
+                    <h4 style="color: var(--primary-blue);">Excellence</h4>
+                    <p>We strive for continuous improvement in our curriculum, delivery methods, and candidate support, setting the benchmark for the credentialing industry.</p>
+                </div>
+                <div class="value-box">
+                    <h4 style="color: var(--primary-blue);">Inclusivity</h4>
+                    <p>We design accessible, unbiased programs that empower professionals from diverse backgrounds across all global regions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Global Recognition -->
+    <section class="section-padding reveal">
+        <div class="container text-center">
+            <div class="section-title">
+                <h2>Global Recognition</h2>
+                <p>Trusted by professionals and organizations in over 120 countries.</p>
+            </div>
+            <div class="global-map">
+                <img src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Global Map Representation">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        PCA
+                    </a>
+                    <p>Empowering professionals globally through rigorous, industry-recognized certification programs.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="pricing.html">Pricing Plans</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="services.html">Project Management</a></li>
+                        <li><a href="services.html">Corporate Finance</a></li>
+                        <li><a href="services.html">Human Resources</a></li>
+                        <li><a href="services.html">Executive Leadership</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe to receive updates on new programs and certification requirements.</p>
+                    <form style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <input type="email" placeholder="Your Email" required style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100%; background: var(--bg-color); color: var(--text-dark);">
+                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Professional Certification Authority. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+<button id="back-to-top" class="back-to-top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+</body>
+</html>
