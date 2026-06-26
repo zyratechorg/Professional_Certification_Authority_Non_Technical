@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,13 +16,18 @@
             color: #fff;
             padding-top: 80px;
         }
+
         .hero-content {
             max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
         }
+
         .hero h1 {
             color: #fff;
             margin-bottom: 1.5rem;
         }
+
         .hero p {
             color: #e2e8f0;
             font-size: 1.25rem;
@@ -34,23 +40,26 @@
             max-width: 800px;
             margin: 0 auto;
         }
+
         .timeline::after {
             content: '';
             position: absolute;
             width: 4px;
-            background-color: var(--primary-blue);
+            background-color: var(--primary-color);
             top: 0;
             bottom: 0;
             left: 50%;
             margin-left: -2px;
             border-radius: 4px;
         }
+
         .timeline-item {
             padding: 10px 40px;
             position: relative;
             background-color: inherit;
             width: 50%;
         }
+
         .timeline-item::after {
             content: '';
             position: absolute;
@@ -58,13 +67,20 @@
             height: 20px;
             right: -10px;
             background-color: var(--bg-color);
-            border: 4px solid var(--primary-blue);
+            border: 4px solid var(--primary-color);
             top: 15px;
             border-radius: 50%;
             z-index: 1;
         }
-        .left { left: 0; }
-        .right { left: 50%; }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
         .left::before {
             content: " ";
             height: 0;
@@ -77,6 +93,7 @@
             border-width: 10px 0 10px 10px;
             border-color: transparent transparent transparent var(--card-bg);
         }
+
         .right::before {
             content: " ";
             height: 0;
@@ -89,9 +106,11 @@
             border-width: 10px 10px 10px 0;
             border-color: transparent var(--card-bg) transparent transparent;
         }
+
         .right::after {
             left: -10px;
         }
+
         .timeline-content {
             padding: 20px 30px;
             background-color: var(--card-bg);
@@ -99,17 +118,38 @@
             border-radius: 8px;
             box-shadow: var(--shadow-sm);
         }
-        @media screen and (max-width: 768px) {
-            .timeline::after { left: 31px; }
-            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
-            .timeline-item::before {
-                left: 60px;
+
+        @media screen and (max-width: 1024px) {
+            .timeline::after {
+                left: 22px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 0px;
+            }
+
+            .left::before, .right::before {
+                left: 40px;
+                right: auto;
                 border: medium solid var(--card-bg);
                 border-width: 10px 10px 10px 0;
                 border-color: transparent var(--card-bg) transparent transparent;
             }
-            .left::after, .right::after { left: 21px; }
-            .right { left: 0%; }
+
+            .left::after,
+            .right::after {
+                left: 12px;
+            }
+
+            .right {
+                left: 0%;
+            }
+
+            .timeline-content {
+                padding: 1.25rem 1rem;
+            }
         }
 
         /* Journey Steps */
@@ -119,11 +159,13 @@
             justify-content: center;
             gap: 2rem;
         }
+
         .step {
             text-align: center;
             flex: 1;
             min-width: 200px;
         }
+
         .step-icon {
             width: 80px;
             height: 80px;
@@ -134,34 +176,54 @@
             justify-content: center;
             margin: 0 auto 1rem;
             font-size: 2rem;
-            color: var(--primary-blue);
+            color: var(--primary-color);
             font-weight: 580;
         }
 
         /* Stats */
         .stats-bg {
-            background-color: var(--primary-blue);
+            background-color: var(--primary-color);
             color: #fff;
         }
-        .stats-bg .section-title h2, .stats-bg p { color: #fff; }
+
+        .stats-bg .section-title h2,
+        .stats-bg p {
+            color: #fff;
+        }
+
         .stat-item {
             text-align: center;
         }
+
         .stat-item h3 {
             font-size: 3rem;
             color: #fff;
             margin-bottom: 0.5rem;
         }
-        
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: auto;
+                padding-top: 140px;
+                padding-bottom: 80px;
+                align-items: flex-start;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
                 PCA
             </a>
             <div class="nav-links" id="nav-links">
@@ -176,12 +238,21 @@
             </div>
             <div class="nav-actions">
                 <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
                 </button>
                 <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l4 4-4 4"/><path d="M3 8h18"/><path d="M7 20l-4-4 4-4"/><path d="M21 16H3"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 4l4 4-4 4" />
+                        <path d="M3 8h18" />
+                        <path d="M7 20l-4-4 4-4" />
+                        <path d="M21 16H3" />
+                    </svg>
                 </button>
-                <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem; color: #fff; border-radius: 8px; margin-left: 0.5rem;">Login</a>
+                <a href="login.html" class="btn btn-primary"
+                    style="padding: 0.5rem 1.25rem; color: #fff; border-radius: 8px; margin-left: 0.5rem;">Login</a>
                 <button id="hamburger-btn" class="hamburger" aria-label="Menu">
                     <span></span><span></span><span></span>
                 </button>
@@ -194,10 +265,11 @@
         <div class="container">
             <div class="hero-content">
                 <h1>Elevate Your Professional Value with Global Certification</h1>
-                <p>Join over 100,000 professionals who have advanced their careers through our industry-recognized certification programs in Management, Finance, and Leadership.</p>
-                <div class="d-flex gap-2" style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <p>Join over 100,000 professionals who have advanced their careers through our industry-recognized
+                    certification programs in Management, Finance, and Leadership.</p>
+                <div class="d-flex gap-2 hero-buttons" style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
                     <a href="services.html" class="btn btn-primary">Explore Certifications</a>
-                    <a href="about.html" class="btn btn-outline" style="border-color:#fff; color:#fff;">Learn More</a>
+                    <a href="about.html" class="btn btn-secondary">Learn More</a>
                 </div>
             </div>
         </div>
@@ -208,7 +280,8 @@
         <div class="container">
             <div class="section-title">
                 <h2>Featured Certification Categories</h2>
-                <p>Discover our most popular professional disciplines that are highly sought after by top global employers.</p>
+                <p>Discover our most popular professional disciplines that are highly sought after by top global
+                    employers.</p>
             </div>
             <div class="grid-4">
                 <!-- Card 1 -->
@@ -218,7 +291,8 @@
                     </div>
                     <div class="card-content">
                         <h4>Project Management</h4>
-                        <p>Master the skills to lead complex projects, manage teams, and deliver successful outcomes.</p>
+                        <p>Master the skills to lead complex projects, manage teams, and deliver successful outcomes.
+                        </p>
                         <div class="card-footer">
                             <a href="services.html" class="btn btn-outline" style="width:100%">View Programs</a>
                         </div>
@@ -231,7 +305,8 @@
                     </div>
                     <div class="card-content">
                         <h4>Corporate Finance</h4>
-                        <p>Gain expertise in financial analysis, risk management, and strategic corporate investment.</p>
+                        <p>Gain expertise in financial analysis, risk management, and strategic corporate investment.
+                        </p>
                         <div class="card-footer">
                             <a href="services.html" class="btn btn-outline" style="width:100%">View Programs</a>
                         </div>
@@ -244,7 +319,8 @@
                     </div>
                     <div class="card-content">
                         <h4>Human Resources</h4>
-                        <p>Develop critical HR skills for talent acquisition, employee relations, and organizational development.</p>
+                        <p>Develop critical HR skills for talent acquisition, employee relations, and organizational
+                            development.</p>
                         <div class="card-footer">
                             <a href="services.html" class="btn btn-outline" style="width:100%">View Programs</a>
                         </div>
@@ -257,7 +333,8 @@
                     </div>
                     <div class="card-content">
                         <h4>Executive Leadership</h4>
-                        <p>Learn to inspire teams, drive organizational change, and make high-level strategic decisions.</p>
+                        <p>Learn to inspire teams, drive organizational change, and make high-level strategic decisions.
+                        </p>
                         <div class="card-footer">
                             <a href="services.html" class="btn btn-outline" style="width:100%">View Programs</a>
                         </div>
@@ -272,31 +349,36 @@
         <div class="container">
             <div class="section-title">
                 <h2>Why Get Certified?</h2>
-                <p>Earning a professional certification is a powerful way to distinguish yourself in a competitive job market.</p>
+                <p>Earning a professional certification is a powerful way to distinguish yourself in a competitive job
+                    market.</p>
             </div>
             <div class="timeline">
                 <div class="timeline-item left">
                     <div class="timeline-content">
                         <h4>Industry Recognition</h4>
-                        <p>Gain validation of your skills from an internationally recognized authority, instantly boosting your professional credibility.</p>
+                        <p>Gain validation of your skills from an internationally recognized authority, instantly
+                            boosting your professional credibility.</p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
                         <h4>Higher Earning Potential</h4>
-                        <p>Certified professionals generally command higher salaries and have greater negotiation power than their non-certified peers.</p>
+                        <p>Certified professionals generally command higher salaries and have greater negotiation power
+                            than their non-certified peers.</p>
                     </div>
                 </div>
                 <div class="timeline-item left">
                     <div class="timeline-content">
                         <h4>Career Advancement</h4>
-                        <p>Unlock new career opportunities, fast-track promotions, and qualify for leadership roles within your organization.</p>
+                        <p>Unlock new career opportunities, fast-track promotions, and qualify for leadership roles
+                            within your organization.</p>
                     </div>
                 </div>
                 <div class="timeline-item right">
                     <div class="timeline-content">
                         <h4>Global Networking</h4>
-                        <p>Join an exclusive global community of certified professionals, expanding your network and opportunities worldwide.</p>
+                        <p>Join an exclusive global community of certified professionals, expanding your network and
+                            opportunities worldwide.</p>
                     </div>
                 </div>
             </div>
@@ -372,47 +454,55 @@
             </div>
             <div class="grid-4">
                 <!-- Story 1 -->
-                  <div class="card" style="text-align: center;">
-                      <div class="card-img-wrapper" style="padding-top: 100%;">
-                          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Sarah J." class="card-img" style="object-position: top center;">
-                      </div>
-                      <div class="card-content">
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper" style="padding-top: 100%;">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Sarah J." class="card-img" style="object-position: top center;">
+                    </div>
+                    <div class="card-content">
                         <h4>Sarah Jenkins</h4>
-                        <h5 style="color: var(--primary-blue); font-size: 1rem;">Certified HR Director</h5>
-                        <p>"The certification process was rigorous but immensely rewarding. It directly contributed to my recent promotion to Regional HR Director."</p>
+                        <h5 style="color: var(--primary-color); font-size: 1rem;">Certified HR Director</h5>
+                        <p>"The certification process was rigorous but immensely rewarding. It directly contributed to
+                            my recent promotion to Regional HR Director."</p>
                     </div>
                 </div>
                 <!-- Story 2 -->
-                  <div class="card" style="text-align: center;">
-                      <div class="card-img-wrapper" style="padding-top: 100%;">
-                          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Michael R." class="card-img" style="object-position: top center;">
-                      </div>
-                      <div class="card-content">
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper" style="padding-top: 100%;">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Michael R." class="card-img" style="object-position: top center;">
+                    </div>
+                    <div class="card-content">
                         <h4>Michael Roberts</h4>
-                        <h5 style="color: var(--primary-blue); font-size: 1rem;">Senior Project Manager</h5>
-                        <p>"Earning this credential gave me the frameworks needed to rescue failing projects and lead my team to unprecedented success."</p>
+                        <h5 style="color: var(--primary-color); font-size: 1rem;">Senior Project Manager</h5>
+                        <p>"Earning this credential gave me the frameworks needed to rescue failing projects and lead my
+                            team to unprecedented success."</p>
                     </div>
                 </div>
                 <!-- Story 3 -->
-                  <div class="card" style="text-align: center;">
-                      <div class="card-img-wrapper" style="padding-top: 100%;">
-                          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Emily C." class="card-img" style="object-position: top center;">
-                      </div>
-                      <div class="card-content">
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper" style="padding-top: 100%;">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="Emily C." class="card-img" style="object-position: top center;">
+                    </div>
+                    <div class="card-content">
                         <h4>Emily Chen</h4>
-                        <h5 style="color: var(--primary-blue); font-size: 1rem;">Financial Analyst</h5>
-                        <p>"The knowledge I gained through the corporate finance certification set me apart from other candidates and landed me my dream job."</p>
+                        <h5 style="color: var(--primary-color); font-size: 1rem;">Financial Analyst</h5>
+                        <p>"The knowledge I gained through the corporate finance certification set me apart from other
+                            candidates and landed me my dream job."</p>
                     </div>
                 </div>
                 <!-- Story 4 -->
-                  <div class="card" style="text-align: center;">
-                      <div class="card-img-wrapper" style="padding-top: 100%;">
-                          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="David M." class="card-img" style="object-position: top center;">
-                      </div>
-                      <div class="card-content">
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper" style="padding-top: 100%;">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                            alt="David M." class="card-img" style="object-position: top center;">
+                    </div>
+                    <div class="card-content">
                         <h4>David Miller</h4>
-                        <h5 style="color: var(--primary-blue); font-size: 1rem;">Operations Head</h5>
-                        <p>"A practical, real-world curriculum that I immediately applied to optimize our supply chain operations. Highly recommended."</p>
+                        <h5 style="color: var(--primary-color); font-size: 1rem;">Operations Head</h5>
+                        <p>"A practical, real-world curriculum that I immediately applied to optimize our supply chain
+                            operations. Highly recommended."</p>
                     </div>
                 </div>
             </div>
@@ -424,17 +514,42 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
                         PCA
                     </a>
-                    <p>Empowering professionals globally through rigorous, industry-recognized certification programs.</p>
+                    <p>Empowering professionals globally through rigorous, industry-recognized certification programs.
+                    </p>
                     <div class="social-icons">
-                        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
-                        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-                        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-                        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg></a>
+                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg></a>
+                        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -459,7 +574,8 @@
                     <h4>Newsletter</h4>
                     <p>Subscribe to receive updates on new programs and certification requirements.</p>
                     <form style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-                        <input type="email" placeholder="Your Email" required style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100%; background: var(--bg-color); color: var(--text-dark);">
+                        <input type="email" placeholder="Your Email" required
+                            style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100%; background: var(--bg-color); color: var(--text-dark);">
                         <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Join</button>
                     </form>
                 </div>
@@ -471,6 +587,10 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
-<button id="back-to-top" class="back-to-top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><svg width="24" height="24"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg></button>
 </body>
+
 </html>

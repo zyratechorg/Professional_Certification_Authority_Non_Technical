@@ -1,17 +1,103 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Professional Certification Authority | Certifications</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
+        /* 3D Exam Formats Layout */
+        .exam-formats-3d {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            perspective: 1500px;
+        }
+        .exam-tabs {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .exam-tab {
+            padding: 1.25rem 2rem;
+            background: var(--surface-color);
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 550;
+            transition: all 0.3s ease;
+            border-radius: 0 8px 8px 0;
+            box-shadow: var(--shadow-sm);
+        }
+        .exam-tab:hover, .exam-tab.active {
+            background: var(--primary-color);
+            color: white;
+            border-left: 4px solid var(--accent-color);
+            transform: translateX(10px);
+        }
+        .cube-wrapper {
+            width: 350px;
+            height: 430px;
+            perspective: 1200px;
+        }
+        .exam-cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .cube-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            background: var(--card-bg);
+            color: var(--text-dark);
+            border-radius: 16px;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05), 0 20px 40px rgba(0,0,0,0.15);
+            backface-visibility: hidden;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        .cube-face h3 {
+            color: var(--text-dark);
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+        .cube-face p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .cube-face.front  { transform: translateZ(175px); }
+        .cube-face.right  { transform: rotateY(90deg) translateZ(175px); }
+        .cube-face.back   { transform: rotateY(180deg) translateZ(175px); }
+        .cube-face.left   { transform: rotateY(-90deg) translateZ(175px); }
+
+        @media (max-width: 768px) {
+            .exam-formats-3d {
+                flex-direction: column;
+            }
+        }
+
         .page-header {
-            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
-            padding: 150px 0 80px;
+            background: var(--primary-color);
+            padding: 180px 0 100px;
             text-align: center;
             color: #fff;
         }
+
         .page-header h1 {
             color: #fff;
             margin-bottom: 1rem;
@@ -25,34 +111,144 @@
             overflow: hidden;
             box-shadow: var(--shadow-md);
         }
-        .comparison-table th, .comparison-table td {
+
+        .comparison-table th,
+        .comparison-table td {
             padding: 1.5rem;
             text-align: left;
             border-bottom: 1px solid var(--border-color);
             color: var(--text-dark);
         }
+
         .comparison-table th {
             background: var(--surface-color);
             font-weight: 580;
             font-size: 1.1rem;
         }
+
         .comparison-table tr:last-child td {
             border-bottom: none;
         }
+
         .check-icon {
-            color: var(--primary-blue);
+            color: var(--primary-color);
             font-size: 1.2rem;
-            font-weight: bold;
+            font-weight: 550;
+        }
+
+        /* 3D Floating Timeline */
+        .timeline-3d-container {
+            perspective: 1500px;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            position: relative;
+        }
+        .timeline-3d-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%) translateZ(-100px);
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--primary-hover));
+            opacity: 0.3;
+            border-radius: 2px;
+        }
+        .timeline-3d-step {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s, border-color 0.6s;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            border: 2px solid transparent;
+            position: relative;
+            cursor: pointer;
+            width: 85%;
+            margin: 0 auto;
+        }
+        .timeline-3d-step:nth-child(odd) {
+            transform: rotateX(25deg) rotateY(15deg) translateZ(-50px) translateX(-30px);
+            box-shadow: -15px 15px 30px rgba(0,0,0,0.05);
+        }
+        .timeline-3d-step:nth-child(even) {
+            transform: rotateX(25deg) rotateY(-15deg) translateZ(-50px) translateX(30px);
+            flex-direction: row-reverse;
+            text-align: right;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.05);
+        }
+        .timeline-3d-step:hover {
+            transform: rotateX(0deg) rotateY(0deg) translateZ(80px) translateX(0);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            z-index: 10;
+            border-color: var(--primary-color);
+        }
+        .step-3d-number {
+            font-size: 5rem;
+            font-weight: 580;
+            color: transparent;
+            -webkit-text-stroke: 2px var(--primary-color);
+            opacity: 0.4;
+            transition: all 0.4s;
+            transform: translateZ(20px);
+            line-height: 1;
+        }
+        .timeline-3d-step:hover .step-3d-number {
+            opacity: 1;
+            color: var(--primary-color);
+            transform: translateZ(50px) scale(1.1);
+        }
+        .step-3d-content {
+            flex: 1;
+            transform: translateZ(10px);
+            transition: all 0.4s;
+        }
+        .timeline-3d-step:hover .step-3d-content {
+            transform: translateZ(40px);
+        }
+        .step-3d-content h4 {
+            font-size: 1.75rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+        .step-3d-content p {
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+            font-size: 1.05rem;
+        }
+        @media (max-width: 768px) {
+            .timeline-3d-container::before { display: none; }
+            .timeline-3d-step {
+                width: 100%;
+                flex-direction: column !important;
+                text-align: center !important;
+                transform: rotateX(20deg) !important;
+            }
+            .timeline-3d-step:hover {
+                transform: rotateX(0deg) translateZ(30px) !important;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Navbar -->
     <nav class="navbar">
         <div class="container nav-container">
             <a href="index.html" class="logo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
                 PCA
             </a>
             <div class="nav-links" id="nav-links">
@@ -67,12 +263,21 @@
             </div>
             <div class="nav-actions">
                 <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
                 </button>
                 <button id="rtl-toggle" class="icon-btn" aria-label="Toggle RTL">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 4l4 4-4 4"/><path d="M3 8h18"/><path d="M7 20l-4-4 4-4"/><path d="M21 16H3"/></svg>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 4l4 4-4 4" />
+                        <path d="M3 8h18" />
+                        <path d="M7 20l-4-4 4-4" />
+                        <path d="M21 16H3" />
+                    </svg>
                 </button>
-                <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem; color: #fff; border-radius: 8px; margin-left: 0.5rem;">Login</a>
+                <a href="login.html" class="btn btn-primary"
+                    style="padding: 0.5rem 1.25rem; color: #fff; border-radius: 8px; margin-left: 0.5rem;">Login</a>
                 <button id="hamburger-btn" class="hamburger" aria-label="Menu">
                     <span></span><span></span><span></span>
                 </button>
@@ -98,11 +303,11 @@
             <div class="grid-4">
                 <div class="card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Project Management" class="card-img">
+                        <img src="assets/images/Data Science & Analytics.png" alt="Data Science" class="card-img">
                     </div>
                     <div class="card-content">
-                        <h4>Project Management</h4>
-                        <p>Master scheduling, resource allocation, and risk mitigation.</p>
+                        <h4>Data Science & Analytics</h4>
+                        <p>Leverage big data, machine learning, and advanced analytics for strategic insights.</p>
                         <div class="card-footer">
                             <a href="#" class="btn btn-outline" style="width:100%">Learn More</a>
                         </div>
@@ -110,11 +315,11 @@
                 </div>
                 <div class="card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Human Resources" class="card-img">
+                        <img src="assets/images/Business Operations.png" alt="Business Operations" class="card-img">
                     </div>
                     <div class="card-content">
-                        <h4>Human Resources</h4>
-                        <p>Strategic talent management and organizational behavior.</p>
+                        <h4>Business Operations</h4>
+                        <p>Optimize supply chains, streamline workflows, and enhance organizational efficiency.</p>
                         <div class="card-footer">
                             <a href="#" class="btn btn-outline" style="width:100%">Learn More</a>
                         </div>
@@ -122,11 +327,11 @@
                 </div>
                 <div class="card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Finance" class="card-img">
+                        <img src="assets/images/Marketing & Communications.png" alt="Marketing & Communications" class="card-img">
                     </div>
                     <div class="card-content">
-                        <h4>Corporate Finance</h4>
-                        <p>Advanced financial analysis and strategic investment planning.</p>
+                        <h4>Marketing & Communications</h4>
+                        <p>Master digital marketing strategies, brand management, and corporate communications.</p>
                         <div class="card-footer">
                             <a href="#" class="btn btn-outline" style="width:100%">Learn More</a>
                         </div>
@@ -134,11 +339,11 @@
                 </div>
                 <div class="card">
                     <div class="card-img-wrapper">
-                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Leadership" class="card-img">
+                        <img src="assets/images/Risk Management.png" alt="Risk Management" class="card-img">
                     </div>
                     <div class="card-content">
-                        <h4>Executive Leadership</h4>
-                        <p>High-level strategic decision making and change management.</p>
+                        <h4>Risk Management</h4>
+                        <p>Identify organizational vulnerabilities, ensure compliance, and mitigate business risks.</p>
                         <div class="card-footer">
                             <a href="#" class="btn btn-outline" style="width:100%">Learn More</a>
                         </div>
@@ -156,33 +361,41 @@
                 <p>Ensure you meet the prerequisites before registering for an exam.</p>
             </div>
             <div class="grid-4">
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/high school diploma.png" alt="Foundation Level" class="card-img">
                     </div>
-                    <h4>Foundation Level</h4>
-                    <p>High School Diploma or equivalent. No prior work experience required. Ideal for entry-level professionals.</p>
+                    <div class="card-content">
+                        <h4>Foundation Level</h4>
+                        <p>High School Diploma or equivalent. No prior work experience required. Ideal for entry-level professionals.</p>
+                    </div>
                 </div>
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/Professional Level.png" alt="Professional Level" class="card-img">
                     </div>
-                    <h4>Professional Level</h4>
-                    <p>Bachelor's Degree plus 3 years of verifiable experience in the related field, or 5 years without a degree.</p>
+                    <div class="card-content">
+                        <h4>Professional Level</h4>
+                        <p>Bachelor's Degree plus 3 years of verifiable experience in the related field, or 5 years without a degree.</p>
+                    </div>
                 </div>
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/Advanced Level.png" alt="Advanced Level" class="card-img">
                     </div>
-                    <h4>Advanced Level</h4>
-                    <p>Master's Degree and 5 years of experience, or Bachelor's and 8 years of experience in senior roles.</p>
+                    <div class="card-content">
+                        <h4>Advanced Level</h4>
+                        <p>Master's Degree and 5 years of experience, or Bachelor's and 8 years of experience in senior roles.</p>
+                    </div>
                 </div>
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 3rem; color: var(--primary-blue); margin-bottom: 1rem;">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <div class="card" style="text-align: center;">
+                    <div class="card-img-wrapper">
+                        <img src="assets/images/Executive Level.png" alt="Executive Level" class="card-img">
                     </div>
-                    <h4>Executive Level</h4>
-                    <p>C-Level or Director experience of at least 10 years. Peer recommendations and panel review required.</p>
+                    <div class="card-content">
+                        <h4>Executive Level</h4>
+                        <p>C-Level or Director experience of at least 10 years. Peer recommendations and panel review required.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -195,24 +408,67 @@
                 <h2>Exam Formats</h2>
                 <p>Flexible testing options designed around your schedule.</p>
             </div>
-            <div class="grid-4">
-                <div class="card" style="padding: 2rem;">
-                    <h4>Computer-Based Testing (CBT)</h4>
-                    <p>Available at over 5,000 authorized testing centers globally. Instant provisional scoring upon completion.</p>
+            <div class="exam-formats-3d">
+                <div class="exam-tabs">
+                    <div class="exam-tab active" onclick="rotateExamCube(0)">Computer-Based Testing (CBT)</div>
+                    <div class="exam-tab" onclick="rotateExamCube(1)">Online Proctored Testing</div>
+                    <div class="exam-tab" onclick="rotateExamCube(2)">Paper-Based Exams</div>
+                    <div class="exam-tab" onclick="rotateExamCube(3)">Practical Assessments</div>
                 </div>
-                <div class="card" style="padding: 2rem;">
-                    <h4>Online Proctored Testing</h4>
-                    <p>Take the exam from the comfort of your home or office using a webcam and reliable internet connection.</p>
-                </div>
-                <div class="card" style="padding: 2rem;">
-                    <h4>Paper-Based Exams</h4>
-                    <p>Offered exclusively for corporate groups of 50+ candidates at a location of your choice.</p>
-                </div>
-                <div class="card" style="padding: 2rem;">
-                    <h4>Practical Assessments</h4>
-                    <p>Required for Advanced levels. Submit a real-world portfolio demonstrating applied knowledge and leadership.</p>
+                <div class="cube-wrapper">
+                    <div class="exam-cube" id="examCube">
+                        <div class="cube-face front">
+                            <img src="assets/images/Computer-Based Testing (CBT).png" alt="CBT" style="width: 100%; height: 160px; object-fit: cover; flex-shrink: 0; margin-bottom: 0;">
+                            <div style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center;">
+                                <div style="display: flex; justify-content: center; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--primary-color, #fff);">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                                </div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-align: center;">Computer-Based Testing (CBT)</h3>
+                                <p style="font-size: 0.95rem; margin-bottom: 0; text-align: center;">Available at over 5,000 authorized testing centers globally. Instant provisional scoring upon completion.</p>
+                            </div>
+                        </div>
+                        <div class="cube-face right">
+                            <img src="assets/images/Online Proctored Testing.png" alt="Online Proctored" style="width: 100%; height: 160px; object-fit: cover; flex-shrink: 0; margin-bottom: 0;">
+                            <div style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center;">
+                                <div style="display: flex; justify-content: center; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--primary-color, #fff);">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+                                </div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-align: center;">Online Proctored Testing</h3>
+                                <p style="font-size: 0.95rem; margin-bottom: 0; text-align: center;">Take the exam from the comfort of your home or office using a webcam and reliable internet connection.</p>
+                            </div>
+                        </div>
+                        <div class="cube-face back">
+                            <img src="assets/images/Paper-Based Exams.png" alt="Paper-Based" style="width: 100%; height: 160px; object-fit: cover; flex-shrink: 0; margin-bottom: 0;">
+                            <div style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center;">
+                                <div style="display: flex; justify-content: center; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--primary-color, #fff);">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                </div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-align: center;">Paper-Based Exams</h3>
+                                <p style="font-size: 0.95rem; margin-bottom: 0; text-align: center;">Offered exclusively for corporate groups of 50+ candidates at a location of your choice.</p>
+                            </div>
+                        </div>
+                        <div class="cube-face left">
+                            <img src="assets/images/Practical Assessments.png" alt="Practical Assessments" style="width: 100%; height: 160px; object-fit: cover; flex-shrink: 0; margin-bottom: 0;">
+                            <div style="padding: 1.5rem; display: flex; flex-direction: column; align-items: center;">
+                                <div style="display: flex; justify-content: center; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--primary-color, #fff);">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+                                </div>
+                                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; text-align: center;">Practical Assessments</h3>
+                                <p style="font-size: 0.95rem; margin-bottom: 0; text-align: center;">Required for Advanced levels. Submit a real-world portfolio demonstrating applied knowledge and leadership.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <script>
+                function rotateExamCube(index) {
+                    const cube = document.getElementById('examCube');
+                    const tabs = document.querySelectorAll('.exam-tab');
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabs[index].classList.add('active');
+                    cube.style.transform = `rotateY(${index * -90}deg)`;
+                }
+            </script>
         </div>
     </section>
 
@@ -223,26 +479,34 @@
                 <h2>Certification Renewal Process</h2>
                 <p>Maintain your credential through continuous professional education.</p>
             </div>
-            <div class="grid-4">
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 2rem; color: var(--primary-blue); font-weight: 580; margin-bottom: 1rem;">Step 1</div>
-                    <h4>Earn CPE Credits</h4>
-                    <p>Accumulate 60 Continuing Professional Education credits every three years through courses, webinars, or publishing.</p>
+            <div class="timeline-3d-container">
+                <div class="timeline-3d-step">
+                    <div class="step-3d-number">01</div>
+                    <div class="step-3d-content">
+                        <h4>Earn CPE Credits</h4>
+                        <p>Accumulate 60 Continuing Professional Education credits every three years through courses, webinars, or publishing.</p>
+                    </div>
                 </div>
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 2rem; color: var(--primary-blue); font-weight: 580; margin-bottom: 1rem;">Step 2</div>
-                    <h4>Log Activities</h4>
-                    <p>Record your educational activities in our online portal with appropriate documentation and proof of attendance.</p>
+                <div class="timeline-3d-step">
+                    <div class="step-3d-number">02</div>
+                    <div class="step-3d-content">
+                        <h4>Log Activities</h4>
+                        <p>Record your educational activities in our online portal with appropriate documentation and proof of attendance.</p>
+                    </div>
                 </div>
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 2rem; color: var(--primary-blue); font-weight: 580; margin-bottom: 1rem;">Step 3</div>
-                    <h4>Submit Application</h4>
-                    <p>Complete the renewal application form at least 30 days prior to your certification expiration date.</p>
+                <div class="timeline-3d-step">
+                    <div class="step-3d-number">03</div>
+                    <div class="step-3d-content">
+                        <h4>Submit Application</h4>
+                        <p>Complete the renewal application form at least 30 days prior to your certification expiration date.</p>
+                    </div>
                 </div>
-                <div class="card" style="padding: 2rem; text-align: center;">
-                    <div style="font-size: 2rem; color: var(--primary-blue); font-weight: 580; margin-bottom: 1rem;">Step 4</div>
-                    <h4>Pay Renewal Fee</h4>
-                    <p>Submit the standard $150 triennial renewal fee to process your application and receive your updated certificate.</p>
+                <div class="timeline-3d-step">
+                    <div class="step-3d-number">04</div>
+                    <div class="step-3d-content">
+                        <h4>Pay Renewal Fee</h4>
+                        <p>Submit the standard $150 triennial renewal fee to process your application and receive your updated certificate.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -320,17 +584,42 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem; color: var(--primary-color);">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
                         PCA
                     </a>
-                    <p>Empowering professionals globally through rigorous, industry-recognized certification programs.</p>
+                    <p>Empowering professionals globally through rigorous, industry-recognized certification programs.
+                    </p>
                     <div class="social-icons">
-                        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
-                        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
-                        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-                        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+                        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg></a>
+                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg></a>
+                        <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg></a>
+                        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg></a>
+                        <a href="#" aria-label="YouTube"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg></a>
                     </div>
                 </div>
                 <div class="footer-col">
@@ -355,7 +644,8 @@
                     <h4>Newsletter</h4>
                     <p>Subscribe to receive updates on new programs and certification requirements.</p>
                     <form style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-                        <input type="email" placeholder="Your Email" required style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100%; background: var(--bg-color); color: var(--text-dark);">
+                        <input type="email" placeholder="Your Email" required
+                            style="padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; width: 100%; background: var(--bg-color); color: var(--text-dark);">
                         <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Join</button>
                     </form>
                 </div>
@@ -367,6 +657,10 @@
     </footer>
 
     <script src="assets/js/main.js"></script>
-<button id="back-to-top" class="back-to-top" aria-label="Back to top"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top"><svg width="24" height="24"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg></button>
 </body>
+
 </html>

@@ -56,9 +56,36 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Hamburger Menu
+    // 4. Hamburger Menu and Responsive Actions
     const hamburgerBtn = document.getElementById('hamburger-btn');
     const navLinks = document.getElementById('nav-links');
+    const navActions = document.querySelector('.nav-actions');
+
+    const moveNavActions = () => {
+        const themeBtn = document.getElementById('theme-toggle');
+        const rtlBtn = document.getElementById('rtl-toggle');
+        const loginBtn = document.querySelector('.nav-actions .btn-primary') || document.querySelector('#nav-links .btn-primary');
+        
+        if (window.innerWidth <= 1024) {
+            if (themeBtn && navLinks && themeBtn.parentElement !== navLinks) navLinks.appendChild(themeBtn);
+            if (rtlBtn && navLinks && rtlBtn.parentElement !== navLinks) navLinks.appendChild(rtlBtn);
+            if (loginBtn && navLinks && loginBtn.parentElement !== navLinks) {
+                loginBtn.style.margin = '0';
+                navLinks.appendChild(loginBtn);
+            }
+        } else {
+            if (themeBtn && navActions && hamburgerBtn && themeBtn.parentElement !== navActions) navActions.insertBefore(themeBtn, hamburgerBtn);
+            if (rtlBtn && navActions && hamburgerBtn && rtlBtn.parentElement !== navActions) navActions.insertBefore(rtlBtn, hamburgerBtn);
+            if (loginBtn && navActions && hamburgerBtn && loginBtn.parentElement !== navActions) {
+                loginBtn.style.marginLeft = '0.5rem';
+                navActions.insertBefore(loginBtn, hamburgerBtn);
+            }
+        }
+    };
+    
+    window.addEventListener('resize', moveNavActions);
+    moveNavActions();
+
     if (hamburgerBtn && navLinks) {
         hamburgerBtn.addEventListener('click', () => {
             navLinks.classList.toggle('active');

@@ -31,6 +31,17 @@
             z-index: 2;
         }
 
+        @media (max-width: 1024px) {
+            .hero-2-content {
+                text-align: center;
+            }
+            .hero-2-image {
+                text-align: center;
+                display: flex;
+                justify-content: center;
+            }
+        }
+
         .hero-2-image {
             flex: 1;
             min-width: 300px;
@@ -49,7 +60,7 @@
             right: -100px;
             width: 400px;
             height: 400px;
-            background: var(--primary-blue);
+            background: var(--primary-color);
             filter: blur(80px);
             opacity: 0.1;
             border-radius: 50%;
@@ -104,7 +115,7 @@
 
         .interactive-card:hover {
             transform: translateY(-10px);
-            background: var(--primary-blue);
+            background: var(--primary-color);
             color: #fff;
         }
 
@@ -122,7 +133,7 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 1.5rem;
-            color: var(--primary-blue);
+            color: var(--primary-color);
             transition: var(--transition-normal);
         }
 
@@ -156,7 +167,7 @@
         .modern-timeline-item:hover {
             transform: translateY(-8px);
             box-shadow: var(--shadow-lg);
-            border-color: var(--primary-blue);
+            border-color: var(--primary-color);
         }
         .modern-timeline-item:nth-child(odd) {
             margin-right: auto;
@@ -167,12 +178,23 @@
         .modern-timeline-year {
             font-size: 1.5rem;
             font-weight: 580;
-            color: var(--primary-blue);
+            color: var(--primary-color);
             min-width: 100px;
             text-align: center;
         }
-        @media (max-width: 768px) {
-            .modern-timeline-item { width: 100%; margin-left: 0; margin-right: 0; }
+        @media (max-width: 1024px) {
+            .modern-timeline-item {
+                width: 100%;
+                margin-left: 0;
+                margin-right: 0;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+            .modern-timeline-year {
+                min-width: auto;
+            }
         }
 
         /* Accordion FAQ */
@@ -275,16 +297,16 @@
         <div class="container hero-2-container">
             <div class="hero-2-content">
                 <span
-                    style="color: var(--primary-blue); font-weight: 580; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 1rem;">Accredited
+                    style="color: var(--primary-color); font-weight: 580; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 1rem;">Accredited
                     Excellence</span>
-                <h1 style="font-size: 3.5rem; line-height: 1.1;">Accelerate Your Career with Industry Credentials.</h1>
+                <h1 style="font-size: clamp(2rem, 8vw, 3.5rem); line-height: 1.1;">Accelerate Your Career with Industry Credentials.</h1>
                 <p style="font-size: 1.125rem; margin-bottom: 2.5rem; color: var(--text-light);">Unlock doors to new
                     opportunities, higher salaries, and leadership roles by earning a professional certification
                     recognized by Fortune 500 companies globally.</p>
-                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <div class="hero-buttons" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
                     <a href="services.html" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Start
                         Certification</a>
-                    <a href="about.html" class="btn btn-outline"
+                    <a href="about.html" class="btn btn-secondary"
                         style="padding: 1rem 2rem; font-size: 1.1rem; display: flex; align-items: center; gap: 0.5rem;">
                         View Requirements
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -315,7 +337,7 @@
                         <img src="assets/images/Business%20Administration.png" alt="Business Admin" class="card-img">
                     </div>
                     <div class="card-content">
-                        <span style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Level 1 -
+                        <span style="color: var(--primary-color); font-weight: 580; font-size: 0.875rem;">Level 1 -
                             3</span>
                         <h4 style="margin-top: 0.5rem;">Business Administration</h4>
                         <p>Core competencies in business operations, strategy, and organizational behavior.</p>
@@ -329,7 +351,7 @@
                         <img src="assets/images/Quality%20Management.png" alt="Quality Management" class="card-img">
                     </div>
                     <div class="card-content">
-                        <span style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Advanced</span>
+                        <span style="color: var(--primary-color); font-weight: 580; font-size: 0.875rem;">Advanced</span>
                         <h4 style="margin-top: 0.5rem;">Quality Management</h4>
                         <p>Principles of continuous improvement, Six Sigma methodologies, and quality assurance.</p>
                         <div class="card-footer">
@@ -343,7 +365,7 @@
                     </div>
                     <div class="card-content">
                         <span
-                            style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Professional</span>
+                            style="color: var(--primary-color); font-weight: 580; font-size: 0.875rem;">Professional</span>
                         <h4 style="margin-top: 0.5rem;">Corporate Compliance</h4>
                         <p>Navigate complex regulatory environments and establish ethical corporate governance.</p>
                         <div class="card-footer">
@@ -357,7 +379,7 @@
                     </div>
                     <div class="card-content">
                         <span
-                            style="color: var(--primary-blue); font-weight: 580; font-size: 0.875rem;">Foundation</span>
+                            style="color: var(--primary-color); font-weight: 580; font-size: 0.875rem;">Foundation</span>
                         <h4 style="margin-top: 0.5rem;">Office Administration</h4>
                         <p>Essential skills for managing office environments, communication, and executive support.</p>
                         <div class="card-footer">
@@ -382,7 +404,7 @@
                     credential holders possess genuine, applicable knowledge that drives business success.</p>
                 <ul class="benefit-list">
                     <li>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)"
                             stroke-width="2">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -390,7 +412,7 @@
                         Standardized Skill Assessment
                     </li>
                     <li>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)"
                             stroke-width="2">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -398,7 +420,7 @@
                         Commitment to Professional Development
                     </li>
                     <li>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)"
                             stroke-width="2">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -406,7 +428,7 @@
                         Immediate Workplace Application
                     </li>
                     <li>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-blue)"
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color)"
                             stroke-width="2">
                             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                             <polyline points="22 4 12 14.01 9 11.01"></polyline>
@@ -586,7 +608,7 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col">
-                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem; color: var(--primary-color);">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
@@ -600,12 +622,7 @@
                                 stroke="currentColor" stroke-width="2">
                                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                             </svg></a>
-                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                stroke="currentColor" stroke-width="2">
-                                <path
-                                    d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z">
-                                </path>
-                            </svg></a>
+                        <a href="#" aria-label="X"><svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/></svg></a>
                         <a href="#" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2">
                                 <path
