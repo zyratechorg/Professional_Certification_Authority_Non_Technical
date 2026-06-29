@@ -137,16 +137,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const counters = document.querySelectorAll('.counter');
     const animateCounters = () => {
         counters.forEach(counter => {
-            const target = +counter.getAttribute('data-target');
-            const c = +counter.innerText;
-            const increment = target / 200;
+            const updateCounter = () => {
+                const targetStr = counter.getAttribute('data-target');
+                const target = parseInt(targetStr.replace(/[^0-9]/g, '')) || 0;
+                const suffix = targetStr.replace(/[0-9]/g, '');
+                const c = parseInt(counter.innerText.replace(/[^0-9]/g, '')) || 0;
+                const increment = target / 200;
 
-            if (c < target) {
-                counter.innerText = `${Math.ceil(c + increment)}`;
-                setTimeout(animateCounters, 10);
-            } else {
-                counter.innerText = target;
-            }
+                if (c < target) {
+                    counter.innerText = `${Math.ceil(c + increment)}${suffix}`;
+                    setTimeout(updateCounter, 10);
+                } else {
+                    counter.innerText = targetStr;
+                }
+            };
+            updateCounter();
         });
     };
     
