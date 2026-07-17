@@ -1,0 +1,9 @@
+<svg width="140" height="40" viewBox="0 0 140 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Award / Certification Icon -->
+  <g stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(4, 4) scale(1.333)">
+    <circle cx="12" cy="8" r="7"/>
+    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+  </g>
+  <!-- Text PCA -->
+  <text x="46" y="27" font-family="'Inter', 'Segoe UI', system-ui, sans-serif" font-weight="700" font-size="24" fill="#8B5CF6" letter-spacing="1">PCA</text>
+</svg>
